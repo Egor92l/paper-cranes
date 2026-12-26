@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бумажные журавли</title>
+<meta name="claude:search" content="Детективная игра на двоих за одним компьютером на русском языке. Нью-Йорк, декабрь 2026 года: два убийства, красные бумажные журавлики и пожар пятилетней давности. Осмотр мест, допросы, двадцать семь головоломок и доска улик, пять глав и четыре концовки.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v3.css">
+</head>
+<body>
+<section id="title">
+  <div class="title-bg"></div>
+  <div class="title-box">
+    <p class="sub">Нью-Йорк, декабрь 2026</p>
+    <h1>Бумажные<br>журавли</h1>
+    <p class="lede">Два детектива, один экран. На причале в Ред-Хуке нашли девушку с красным журавликом в ладони. Часа на три-четыре, свет лучше приглушить.</p>
+    <div class="names">
+      <label>Детектив 1<input id="n1" maxlength="18" autocomplete="off" value="Егор"></label>
+      <label>Детектив 2<input id="n2" maxlength="18" autocomplete="off" value="Напарник"></label>
+    </div>
+    <fieldset class="diff"><legend>Сложность</legend><label><input type="radio" name="diff" value="normal" checked><span>Обычная</span></label><label><input type="radio" name="diff" value="hard"><span>Без подсказок</span></label></fieldset>
+    <div class="row">
+      <button type="button" class="btn red" id="cont" hidden>Продолжить</button>
+      <button type="button" class="btn red" id="start">Открыть дело</button>
+      <button type="button" class="btn" id="title-credits">Источники фото</button>
+    </div>
+    <p class="small">Всё происходящее выдумано. В игре есть убийства, без кровавых подробностей. Игра сохраняется сама.</p>
+  </div>
+</section>
+
+<section id="game" hidden>
+  <div id="backdrop"></div>
+  <div id="stage">
+    <img src="img/squad.jpg" alt="">
+    <div class="tape" hidden>ПОЛИЦИЯ НЬЮ-ЙОРКА · НЕ ПЕРЕСЕКАТЬ · ПОЛИЦИЯ НЬЮ-ЙОРКА · НЕ ПЕРЕСЕКАТЬ · ПОЛИЦИЯ НЬЮ-ЙОРКА · НЕ ПЕРЕСЕКАТЬ</div>
+    <div id="spots"></div>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <header id="hud">
+    <div class="hud-ch"><b id="hud-ch"></b><span id="hud-date"></span></div>
+    <button type="button" class="hud-goal" id="hud-goalbox" title="Перейти туда, где это делается"><span>Задача</span><b id="hud-goal"></b></button>
+    <div class="hud-turn" id="hud-turnbox"><div><span>Ход</span><b id="hud-turn"></b></div><button type="button" class="btn mini" id="btn-pass" title="Передать ход (T)">Передать</button></div>
+    <div class="hud-tools">
+      <button type="button" id="btn-sound" aria-pressed="false" title="Включить или выключить звук">Звук: нет</button>
+      <button type="button" id="btn-settings" title="Настройки">Настройки</button>
+      <button type="button" id="btn-help" title="Справка (H)" aria-label="Справка">?</button>
+      <button type="button" id="btn-full" title="На весь экран (F)" aria-label="На весь экран">⛶</button>
+      <button type="button" id="btn-menu" title="В начало">Меню</button>
+    </div>
+  </header>
+  <div id="caption"><h2 id="scene-name"></h2><p id="scene-desc"></p></div>
+  <div id="dock"><div id="actions"></div><div id="people"></div></div>
+  <nav id="bar">
+    <button type="button" id="btn-map" title="Карта (1 или M)">Карта</button>
+    <button type="button" id="btn-case" title="Дело (2 или C)">Дело<sup id="new-count"></sup></button>
+    <button type="button" id="btn-board" title="Доска (3 или B)">Доска</button>
+    <button type="button" id="btn-notes" title="Блокнот (4 или N)">Блокнот</button>
+    <button type="button" id="btn-acc" class="red" hidden title="Обвинение (5 или V)">Обвинение</button>
+    <div id="places" aria-label="Места"></div>
+    <button type="button" id="btn-reveal" aria-pressed="false" title="Показать точки осмотра (Пробел)">Осмотр</button>
+  </nav>
+  <div id="nudge" hidden role="status"></div>
+  <div id="cut" aria-hidden="true"></div>
+</section>
+<div id="layers"></div>
+<div id="cue" role="status"></div>
+<div id="grain" aria-hidden="true"></div>
+<script src="js/data.js"></script>
+<script src="js/credits.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/extra.js"></script>
+<script src="js/puzzles2.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/file.js"></script>
+<script src="js/board.js"></script>
+<script src="js/end.js"></script>
+<script src="js/ux.js"></script>
+</body>
+</html>
